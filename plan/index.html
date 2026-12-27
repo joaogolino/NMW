@@ -7,9 +7,9 @@
 :root{--g:#C9A24B;--m:#B4B4BA;--l:#3A3C41}*{box-sizing:border-box;margin:0}img{height:auto}
 body{background:#141417;color:#fff;font:500 18px/1.5 M,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{background:radial-gradient(90% 90% at 50% 20%,#3A3D42,#1C1D20 65%,#141417)}
-.hero .w{display:grid;gap:0;padding-top:24px}.hero img{width:100%;display:block;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
-.t{padding:4px 0 44px}.b{font-size:15px;color:var(--m);padding-bottom:12px}
+.hero{position:relative;background:#141417}.hero img{display:block;width:100%;height:auto;aspect-ratio:4/3.7;object-fit:cover;object-position:54% 30%}
+.hero .w{position:relative}.hero:before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:4/3.7;background:linear-gradient(#1414178c,#14141700 24%,#14141700 58%,#141417)}
+.t{padding:0 0 44px;margin-top:-34px}.b{position:absolute;left:20px;bottom:calc(100% + 0px);font-weight:800;font-size:17px;color:#fff}
 h1{font-size:clamp(35px,9.4vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.015em}.s{color:#DADADE;margin-top:14px}
 .price{font-size:19px;margin-top:22px}.price b{font-size:44px;font-weight:800;color:var(--g);letter-spacing:-.02em;margin-right:8px}
@@ -19,23 +19,26 @@ ol li{counter-increment:i;display:grid;grid-template-columns:36px 1fr;padding:16
 .r{display:grid;gap:28px;margin-top:22px}.r img{width:100%;border-radius:14px;display:block;margin-bottom:12px}.r b{font-weight:800;font-size:21px}.r p{color:#DADADE;font-size:16px}
 .c{margin-top:18px}.c p{padding:12px 0;border-bottom:1px solid #26272B}.c p:last-child{border:0}.c small{display:block;color:var(--m);font-size:15px}
 footer{padding:28px 0 48px;color:var(--m);font-size:14px;border-top:1px solid #26272B}
-@media(min-width:760px){.hero .w{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px}.hero img{order:2}.b{grid-column:1/-1;order:0}.t{order:1}.r{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}}
+.x{display:grid;gap:0;margin-top:18px}.x p{padding:12px 0;border-bottom:1px solid #26272B}.x small{display:block;color:var(--m);font-size:15px}
+details{margin-top:20px}summary{cursor:pointer;color:var(--g);padding:10px 0}summary:focus-visible{outline:2px solid #fff}details ul{padding:0 0 0 18px;margin-top:6px;color:#DADADE;font-size:16px}details li{padding:5px 0}
+@media(min-width:760px){.hero{min-height:660px;display:flex;align-items:flex-end}.hero img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:70% 28%}.hero:before{z-index:1;aspect-ratio:auto;bottom:0;background:linear-gradient(90deg,#141417f2 12%,#141417b3 42%,#14141700 72%),linear-gradient(#14141700 70%,#141417)}.hero .w{width:100%;z-index:2}.t{max-width:560px;margin:0;padding-bottom:56px}.b{position:static;margin-bottom:22px}.r{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}}
 </style></head><body>
-<div class="hero"><div class="w"><div class="b">No Matter What</div><img src="joao.jpg" alt="João Golino" width="864" height="800">
-<div class="t"><h1>Train for HYROX with a full-time job.</h1><p class="s">A 12-week plan. Your running paces come from your own test.</p><p class="price"><b>€45</b>one payment</p><span class="btn" id="buy">Opens soon</span></div></div></div>
+<div class="hero"><img src="hero.jpg" alt="João Golino competing with a barbell in front of the crowd" width="1536" height="1024"><div class="w"><div class="b">No Matter What</div>
+<div class="t"><h1>Train for your next race around a full-time job.</h1><p class="s">A 12-week plan to prepare for HYROX. Your running paces come from your own test.</p><p class="price"><b>€45</b>one payment</p><span class="btn" id="buy">Opens soon</span></div></div></div>
 <div class="w">
-<section class="two"><h2>What you do in 12 weeks</h2><ol>
+<section class="two"><h2>What’s in the 12 weeks</h2><ol>
 <li><div><b>Test</b><span>Running and strength. Your paces come from these results.</span></div></li>
-<li><div><b>Raise your speed</b><span>First VO2 speed, then threshold speed.</span></div></li>
-<li><div><b>Run after the stations</b><span>You practise your pace on tired legs.</span></div></li>
-<li><div><b>Train strength every week</b><span>So the stations don’t force you to stop and rest.</span></div></li>
-<li><div><b>Test again or race</b><span>You see what improved.</span></div></li></ol></section>
-<section><h2>Athletes I coach</h2><div class="r"><div><img src="julia.jpg" alt="Júlia with her podium flag in Rio de Janeiro" loading="lazy"><b>Júlia, 3rd place</b><p>HYROX Rio de Janeiro 2026. PRO Women, <span style="white-space:nowrap">25–29</span>. 1:13:57.</p></div><div><img src="doubles.jpg" alt="Júlia and Monique with their podium flags in São Paulo" loading="lazy"><b>Júlia and Monique, 2nd place</b><p>HYROX São Paulo 2026. Women’s Doubles, <span style="white-space:nowrap">30–34</span>. 1:07:27.</p></div></div><p class="s" style="font-size:16px;color:#B4B4BA">Júlia and Monique follow individual coaching, not this 12-week plan.</p></section>
+<li><div><b>Get faster</b><span>First VO2 speed, then threshold speed.</span></div></li>
+<li><div><b>Run after the stations</b><span>You practise holding your pace on tired legs.</span></div></li>
+<li><div><b>Train strength every week</b><span>So you can keep moving through the stations.</span></div></li>
+<li><div><b>Retest or race</b><span>You compare the result with week 1.</span></div></li></ol></section>
+<section><h2>Recent results</h2><div class="r"><div><img src="julia.jpg" alt="Júlia with her podium flag in Rio de Janeiro" loading="lazy"><b>Júlia, 3rd place</b><p>HYROX Rio de Janeiro 2026. PRO Women, <span style="white-space:nowrap">25–29</span>. 1:13:57.</p></div><div><img src="doubles.jpg" alt="Júlia and Monique with their podium flags in São Paulo" loading="lazy"><b>Júlia and Monique, 2nd place</b><p>HYROX São Paulo 2026. Women’s Doubles, <span style="white-space:nowrap">30–34</span>. 1:07:27.</p></div></div><div class="x"><p>Lucas, half marathon<small>1:45:40 in January, 1:41:16 in August 2026.</small></p><p>Nathan, 9th of 103<small>Ironman 70.3 Ohio 2026, Men 35–39. I coach his strength training.</small></p></div><p class="s" style="font-size:15px;color:#B4B4BA">These athletes have individual coaching, not the 12-week plan.</p></section>
 <section class="two"><div><h2>I’m João Golino</h2><p class="s">I coach more than 100 people, online and in person. Most of them are not athletes. They need a plan that fits their week.</p></div><div class="c">
 <p>BSc in Sports Sciences<small>Federal University of Minas Gerais (UFMG), Brazil</small></p>
-<p>Coach for 15 years<small>Strength, conditioning, running and CrossFit</small></p>
+<p>Coach for 15 years<small>General fitness, older adults, runners and triathletes, HYROX, CrossFit, jiu-jitsu, American football and downhill skateboarding</small></p>
+<p>Head strength coach, The Beat Training<small>2019 to 2024. I also trained the other coaches.</small></p>
 <p>CrossFit Level 2 Trainer course<small>Berlin, 2019</small></p>
 <p>Powerlifting, levels 1 to 6<small>Mad Powerlifting, 2015</small></p>
-<p>Olympic weightlifting course<small>2013</small></p></div></section>
+<details><summary>See the other 10 courses</summary><ul><li>Strength training periodization, Russian methods, 2015</li><li>Olympic weightlifting, Minas Gerais Athletics Federation, 2013</li><li>Specialized strength training methods, 2013</li><li>Athletic performance workshop, 2013</li><li>BSB Strong: bioenergetics and periodization, with a Chris Hinshaw webinar, 2021</li><li>CrossPerformance: bioenergetics and periodization for multimodal sport, 2021</li><li>The Lab Performance: exercise bioenergetics, 2021</li><li>Supercore functional training, 2012</li><li>Indoor cycling class design and coaching, Group Cycling, 2012</li><li>Keiser M3 Foundations, 2012</li></ul></details></div></section>
 </div><footer><div class="w">The plan has the same structure for everyone. Your paces are calculated from your test. NMW is independent and not affiliated with HYROX.</div></footer>
 </body></html>

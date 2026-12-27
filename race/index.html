@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0}
 body{background:#141417;background:radial-gradient(120% 620px at 50% 0,#3A3D42,#1C1D20 60%,#141417) no-repeat #141417;color:var(--t);font:500 17px/1.5 M,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:560px;margin:0 auto;padding:40px 16px 48px}
-.b{font-size:14px;color:var(--m)}h1{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:20px 0 10px;text-wrap:balance}
+.b{font-size:14px;color:var(--m)}h1{font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-.8px;margin:20px 0 12px;text-wrap:balance;color:#E3C27A;background:linear-gradient(100deg,#F0D9A0,#C9A24B 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 h2{font-size:21px;font-weight:800;margin:36px 0 6px}.s{color:#DADADE}.n{font-size:14px;color:var(--m)}
 label{display:block}select,input{width:100%;height:48px;border-radius:10px;border:1px solid var(--l);background:#1B1C20;color:#fff;font:inherit;font-size:17px;padding:0 12px}
 input{text-align:center;font-variant-numeric:tabular-nums}select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
@@ -26,38 +26,38 @@ input::placeholder{color:#85858C}.r{display:grid;grid-template-columns:1fr 108px
 details{margin-top:32px;color:var(--m);font-size:15px}summary{color:#fff;cursor:pointer;padding:8px 0}details p{margin-top:10px}a{color:var(--g)}
 </style></head><body><main>
 <div class="b">No Matter What</div>
-<h1>See what to train first for your next HYROX.</h1>
-<p class="s">Enter the times from your last race. Fill in only what you have.</p>
+<h1>Check your race level</h1>
+<p class="s">Compare your times with your division and find where you can gain time for your next race.</p>
 <h2><label for="div">Your division</label></h2>
-<select id="div"><option value="mo">Men Open</option><option value="wo">Women Open</option><option value="mp">Men Pro</option><option value="wp">Women Pro</option></select>
-<h2>Your times</h2><p class="n">Type only the numbers. 430 becomes 4:30.</p><div id="f"></div>
+<select id="div"><optgroup label="Singles"><option value="mo">Men Open</option><option value="wo">Women Open</option><option value="mp">Men Pro</option><option value="wp">Women Pro</option></optgroup><optgroup label="Doubles"><option value="dm">Doubles Men</option><option value="dw">Doubles Women</option><option value="dx">Doubles Mixed</option><option value="pm">Pro Doubles Men</option><option value="pw">Pro Doubles Women</option></optgroup></select>
+<h2>Your times</h2><p class="n">Fill in what you have. Type only the numbers: 430 becomes 4:30.</p><p class="n" id="dn" hidden style="margin-top:6px">In doubles, enter the time of the pair at each station.</p><div id="f"></div>
 <section id="out" aria-live="polite"></section>
 <details><summary>Where the numbers come from</summary>
-<p>Finish time levels use results from the 2026 World Championships in Stockholm and public race data. “Elite” is the level of the best Pro athletes. “Average” is the median Open athlete of the same sex, for Pro divisions too.</p>
-<p>The sled push is heavier in Pro, so Open athletes are compared only with the Open average, and Pro athletes only with elite. </p>
-<p>“Train first” is where you lose the most time compared with the average athlete. For running, that is the difference per km multiplied by 8.</p>
-<p>These are estimates from race results, not a test. If you leave the finish time empty, it is estimated from your running pace, all 8 stations and the Roxzone.</p>
-<p>Your times stay on your device. Nothing is sent or saved.</p></details>
-<p class="n" style="margin-top:28px">Made by João Golino. NMW is independent and not affiliated with HYROX.</p>
-</main><script>
-(()=>{const S=[["ski","SkiErg","1,000 m"],["push","Sled push","50 m"],["pull","Sled pull","50 m"],["bur","Burpee broad jumps","80 m"],["row","Row","1,000 m"],["far","Farmers carry","200 m"],["lun","Sandbag lunges","100 m"],["wal","Wall balls","All reps"],["run","Running pace","Average per km"],["rox","Roxzone","Total time"],["fin","Finish time","Optional"]];
-const A={m:{ski:[225,266],push:[144,160],pull:[200,279],bur:[156,334],row:[232,283],far:[79,115],lun:[175,312],wal:[235,434],run:[198,295]},w:{ski:[256,306],push:[158,147],pull:[230,314],bur:[222,392],row:[262,316],far:[102,123],lun:[194,299],wal:[224,398],run:[218,330]}};
-const F={mo:[3690,3975,4150,4550,5085],wo:[4120,4410,4595,4885,5470],mp:[3480,3900,4320,4800,5400],wp:[3900,4320,4800,5280,6000]},L=["Elite","Competitive","Strong","Above average","Average","Below average"];
+<p>Season 8 HYROX results: <span id="nn"></span> finishes in your division. Source: <a href="https://athlete.tools/hyrox/benchmarks">Athlete Tools</a>, with public race data from Pyrox.</p>
+<p>The median is the middle result: half of the field is faster, half is slower. Each station is ranked separately.</p>
+<p>“Biggest time gain” is where you are furthest behind the next level. For running, it is the difference over all 8 runs.</p>
+<p>These numbers describe race results. They are not a test of your fitness. Your times stay on your device.</p></details>
+<p class="n" style="margin-top:28px">Made by João Golino, No Matter What. NMW is independent and not affiliated with HYROX.</p>
+</main><script>(()=>{const S=[["ski","SkiErg","1,000 m"],["push","Sled push","50 m"],["pull","Sled pull","50 m"],["bur","Burpee broad jumps","80 m"],["row","Row","1,000 m"],["far","Farmers carry","200 m"],["lun","Sandbag lunges","100 m"],["wal","Wall balls","100 reps"],["run","Running pace","Average per km"],["rox","Roxzone","Total time"],["fin","Finish time","Optional"]];
+const D={"mo":{"n":175185,"fin":[3693,4236,4668,5276],"ski":[237,252,262,275],"push":[110,138,159,187],"pull":[180,222,253,299],"bur":[173,232,275,336],"row":[250,266,277,294],"far":[82,99,112,131],"lun":[178,232,269,320],"wal":[228,295,348,431],"run":[1603,1939,2169,2477],"rox":[219,296,356,447]},"wo":{"n":98952,"fin":[4129,4719,5162,5780],"ski":[271,289,302,318],"push":[106,132,151,176],"pull":[216,261,296,348],"bur":[217,285,334,405],"row":[281,300,313,332],"far":[92,110,122,139],"lun":[178,231,265,314],"wal":[229,289,337,411],"run":[1812,2194,2451,2790],"rox":[246,331,393,485]},"mp":{"n":34184,"fin":[3466,3927,4309,4854],"ski":[227,239,247,258],"push":[140,172,196,232],"pull":[198,245,284,344],"bur":[146,184,216,263],"row":[237,252,262,275],"far":[81,96,108,131],"lun":[167,216,252,302],"wal":[222,284,336,412],"run":[1467,1761,1942,2190],"rox":[198,258,303,375]},"wp":{"n":16198,"fin":[3768,4239,4636,5213],"ski":[255,271,281,294],"push":[143,177,204,240],"pull":[216,257,293,348],"bur":[179,224,260,313],"row":[265,281,292,307],"far":[94,112,129,156],"lun":[181,226,260,310],"wal":[214,269,312,381],"run":[1613,1921,2125,2401],"rox":[214,278,324,398]},"dm":{"n":106825,"fin":[3388,3806,4134,4573],"ski":[213,226,234,245],"push":[75,90,99,112],"pull":[128,156,175,202],"bur":[114,143,164,193],"row":[232,248,258,272],"far":[71,83,90,100],"lun":[135,167,188,216],"wal":[204,225,241,267],"run":[1621,1967,2207,2509],"rox":[206,279,330,406]},"dw":{"n":112233,"fin":[3968,4467,4826,5293],"ski":[249,265,276,290],"push":[76,91,100,113],"pull":[169,201,223,254],"bur":[154,193,220,258],"row":[267,285,297,313],"far":[81,93,102,113],"lun":[146,178,199,227],"wal":[202,223,240,266],"run":[1925,2338,2606,2938],"rox":[245,328,387,471]},"dx":{"n":122292,"fin":[3544,4106,4495,4985],"ski":[224,239,249,262],"push":[87,104,117,134],"pull":[149,184,208,240],"bur":[124,158,182,216],"row":[241,260,272,288],"far":[77,90,99,110],"lun":[144,183,208,243],"wal":[203,226,245,278],"run":[1733,2120,2384,2720],"rox":[217,296,353,435]},"pm":{"n":24416,"fin":[3162,3520,3804,4192],"ski":[204,215,223,232],"push":[90,107,119,135],"pull":[159,192,215,247],"bur":[102,124,140,163],"row":[220,235,244,256],"far":[74,85,91,100],"lun":[135,165,187,215],"wal":[201,217,231,254],"run":[1479,1764,1947,2204],"rox":[179,237,277,336]},"pw":{"n":14526,"fin":[3576,4011,4347,4797],"ski":[236,249,259,271],"push":[99,118,132,151],"pull":[180,209,234,267],"bur":[138,164,183,212],"row":[253,269,279,293],"far":[86,97,105,116],"lun":[152,185,208,240],"wal":[197,214,229,254],"run":[1674,2011,2247,2551],"rox":[210,275,321,396]}};const Q=["top 1%","top 10%","top 25%","median"];
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0");
-const P=s=>{if(!s)return null;const p=s.split(":").map(Number);return p.some(isNaN)?null:p.reduce((a,b)=>a*60+b,0)||null};
+const P=s=>{const p=s.split(":").map(Number);return p.some(isNaN)?null:p.reduce((a,b)=>a*60+b,0)||null};
 const T=s=>{s=Math.round(s);const h=s/3600|0,m=(s%3600)/60|0;return(h?h+":"+pad(m):m)+":"+pad(s%60)};
 $("f").innerHTML=S.map(([k,n,d])=>`<div class="r"><label for="${k}">${n}<small>${d}</small></label><input id="${k}" inputmode="numeric" autocomplete="off" placeholder="${k=="fin"?"0:00:00":"0:00"}"></div>`).join("");
 S.forEach(([k])=>$(k).addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,k=="fin"?5:4);e.target.value=d.length>4?d.slice(0,-4)+":"+d.slice(-4,-2)+":"+d.slice(-2):d.length>2?d.slice(0,-2)+":"+d.slice(-2):d;draw()}));
 $("div").addEventListener("change",draw);
-function draw(){const dv=$("div").value,a=A[dv[0]],pro=dv[1]=="p",v={};S.forEach(([k])=>{const x=$(k).value;v[k]=x.includes(":")?P(x):null});
-const st=S.slice(0,8).map(x=>x[0]);let fin=v.fin,est=false;if(!fin&&v.run&&v.rox&&st.every(k=>v[k])){fin=st.reduce((s,k)=>s+v[k],0)+8*v.run+v.rox;est=true}
-const R=S.slice(0,9).filter(x=>x[0]!="push"&&v[x[0]]).map(([k,n])=>{const[e,m]=a[k],t=v[k];return{k,n,t,e,m,q:(m-t)/(m-e)}});
-if(!R.length&&!fin&&!v.push){$("out").innerHTML='<p class="s">Your result appears here.</p>';return}
-let h="";if(fin){let i=F[dv].findIndex(x=>fin<=x);if(i<0)i=5;h+=`<p class="n">${est?"Estimated finish time":"Finish time"}</p><div class="big">${T(fin)}</div><p class="s">${L[i]} in your division</p>`}
-if(R.length>2){const C=R.map(x=>({...x,d:(x.t-x.m)*(x.k=="run"?8:1)}));if(v.push&&!pro)C.push({k:"push",n:"Sled push",t:v.push,e:0,m:a.push[1],q:9,d:v.push-a.push[1]});
-const b=[...C].sort((x,y)=>y.d-x.d)[0],w=b.d>0?b:[...R].sort((x,y)=>x.q-y.q)[0],d=w.d||0;h+=`<div id="first"><p class="n">Train first</p><b>${w.k=="run"?"Running":w.n}</b><p class="s">${b.d>0?T(d)+" slower than the average athlete"+(w.k=="run"?", over the 8 km.":"."):w.t>w.e?"Better than average, but it is your lowest level compared with elite.":"You are at elite level in every time you entered."}</p></div>`;R.forEach(x=>x.w=x.k==w.k)}
-else if(R.length)h+=`<p class="n" style="margin-top:14px">Add at least 3 times, not counting the sled push, to see what to train first.</p>`;
-if(R.length){h+='<div class="sc"><span>Slower</span><span>Average</span><span>Elite</span></div>'+R.map(r=>`<div class="k ${r.w?"w":""}"><div>${r.n}<span>${T(r.t)}${r.k=="run"?" /km":""}</span></div><p class="n">Average ${T(r.m)} · Elite ${T(r.e)}</p><div class="bar"><i style="width:${Math.max(4,Math.min(100,50+50*r.q))}%"></i><u></u></div></div>`).join("")}
-if(v.push){const c=pro?a.push[0]:a.push[1],d=v.push-c,n=pro?"elite":"the Open average";h+=`<div class="k"><div>Sled push<span>${T(v.push)}</span></div><p class="n">${d==0?"Same as "+n:T(Math.abs(d))+(d>0?" slower":" faster")+" than "+n}.</p></div>`}
-h+='<a class="cta" href="https://ig.me/m/nmwtraining">Ask me about your result</a>';$("out").innerHTML=h}draw()})();
-</script></body></html>
+const lv=(t,a)=>{const i=a.findIndex(x=>t<=x);return i<0?4:i};
+const name=i=>i<3?"Top "+["1%","10%","25%"][i]:i==3?"Faster than the median":"Slower than the median";
+const pos=(t,a)=>{const x=[100,80,65,50];for(let i=0;i<4;i++)if(t<=a[i])return i?x[i]+(x[i-1]-x[i])*(a[i]-t)/(a[i]-a[i-1]):100;return Math.max(4,50-50*(t/a[3]-1)/.6)};
+function draw(){const dv=$("div").value,d=D[dv],v={};$("dn").hidden=!"dp".includes(dv[0]);$("nn").textContent=d.n.toLocaleString("en-US");
+S.forEach(([k])=>{const x=$(k).value;v[k]=x.includes(":")?P(x):null});
+const all=S.slice(0,10).every(([k])=>v[k]);let fin=v.fin,est=false;if(!fin&&all){fin=S.slice(0,8).reduce((s,[k])=>s+v[k],0)+8*v.run+v.rox;est=true}
+const R=S.slice(0,10).filter(([k])=>v[k]).map(([k,n])=>({k,n:k=="run"?"Running":n,t:k=="run"?8*v.run:v[k],a:d[k]}));
+if(!R.length&&!fin){$("out").innerHTML='<p class="s">Your result appears here.</p>';return}
+let h="";if(fin)h+=`<p class="n">${est?"Estimated finish time":"Finish time"}</p><div class="big">${T(fin)}</div><p class="s">${name(lv(fin,d.fin))} in your division</p>`;
+if(R.length>2){let q=fin?lv(fin,d.fin)-1:3;if(q>=0){const gap=()=>R.map(x=>({k:x.k,n:x.n,g:x.t-x.a[q]})).sort((x,y)=>y.g-x.g);let G=gap();while(G[0].g<=0&&q>0){q--;G=gap()}
+if(G[0].g>0){const w=G[0],low=[...R].sort((x,y)=>pos(x.t,x.a)-pos(y.t,y.a))[0];R.forEach(x=>x.w=x.k==w.k);const lab=q==3?"the median":"the "+Q[q];h+=`<div id="first"><p class="n">Biggest time gain</p><b>${w.n}</b><p class="s">${T(w.g)} behind ${lab}${w.k=="run"?" over the 8 runs":""}.</p>${low.k!=w.k?`<p class="n" style="margin-top:6px">Your lowest result compared with your division: ${low.n}.</p>`:""}</div>`}
+else h+='<div id="first"><p class="s">You are in the top 1% in every time you entered.</p></div>'}}
+else if(R.length)h+='<p class="n" style="margin-top:14px">Add at least 3 times to see where you can gain the most.</p>';
+if(R.length)h+='<div class="sc"><span>Slower</span><span>Median</span><span>Top 1%</span></div>'+R.map(r=>{const c=r.k=="run"?8:1;return`<div class="k ${r.w?"w":""}"><div>${r.n}<span>${T(r.t/c)}${c>1?" /km":""}</span></div><p class="n">Median ${T(r.a[3]/c)} · Top 10% ${T(r.a[1]/c)}</p><div class="bar"><i style="width:${pos(r.t,r.a)}%"></i><u></u></div></div>`}).join("");
+h+='<a class="cta" href="https://ig.me/m/nmwtraining">Message me about your result</a>';$("out").innerHTML=h}draw()})();</script></body></html>
