@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141417"><meta name="robots" content="noindex">
+<title>Race Check | No Matter What</title>
+<style>
+@font-face{font-family:M;src:url(manrope-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:M;src:url(manrope-latin-800-normal.woff2);font-weight:800;font-display:swap}
+:root{--g:#C9A24B;--t:#fff;--m:#B4B4BA;--l:#3A3C41}
+*{box-sizing:border-box;margin:0}
+body{background:#141417;background:radial-gradient(120% 620px at 50% 0,#3A3D42,#1C1D20 60%,#141417) no-repeat #141417;color:var(--t);font:500 17px/1.5 M,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:40px 16px 48px}
+.b{font-size:14px;color:var(--m)}h1{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:20px 0 10px;text-wrap:balance}
+h2{font-size:21px;font-weight:800;margin:36px 0 6px}.s{color:#DADADE}.n{font-size:14px;color:var(--m)}
+label{display:block}select,input{width:100%;height:48px;border-radius:10px;border:1px solid var(--l);background:#1B1C20;color:#fff;font:inherit;font-size:17px;padding:0 12px}
+input{text-align:center;font-variant-numeric:tabular-nums}select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+input::placeholder{color:#85858C}.r{display:grid;grid-template-columns:1fr 108px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #2A2B30}
+.r small{display:block;font-size:14px;color:var(--m)}
+#out{margin-top:36px;padding:24px 18px;border-radius:16px;background:#1D1E22;border:1px solid var(--l)}
+.big{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}.gold{color:var(--g)}
+#first{margin:20px 0 6px;padding-top:18px;border-top:1px solid var(--l)}#first b{display:block;font-size:26px;font-weight:800;color:var(--g);line-height:1.25}
+.k{margin-top:18px}.k div:first-child{display:flex;justify-content:space-between;gap:12px}.k .n{font-size:14px}.k span{color:#fff!important;font-variant-numeric:tabular-nums;color:var(--m);font-size:15px;text-align:right}
+.bar{height:8px;border-radius:4px;background:#33353A;position:relative;margin-top:8px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#8F9299}.k.w .bar i{background:var(--g)}
+.bar u{position:absolute;left:50%;top:-4px;height:16px;width:2px;background:#fff}
+.sc{display:flex;justify-content:space-between;font-size:13px;color:var(--m);margin-top:18px}
+.cta{display:block;margin-top:24px;text-align:center;background:var(--g);color:#141417;font-weight:800;text-decoration:none;border-radius:12px;padding:15px}
+details{margin-top:32px;color:var(--m);font-size:15px}summary{color:#fff;cursor:pointer;padding:8px 0}details p{margin-top:10px}a{color:var(--g)}
+</style></head><body><main>
+<div class="b">No Matter What</div>
+<h1>See what to train first for your next HYROX.</h1>
+<p class="s">Enter the times from your last race. Fill in only what you have.</p>
+<h2><label for="div">Your division</label></h2>
+<select id="div"><option value="mo">Men Open</option><option value="wo">Women Open</option><option value="mp">Men Pro</option><option value="wp">Women Pro</option></select>
+<h2>Your times</h2><p class="n">Type only the numbers. 430 becomes 4:30.</p><div id="f"></div>
+<section id="out" aria-live="polite"></section>
+<details><summary>Where the numbers come from</summary>
+<p>Finish time levels use results from the 2026 World Championships in Stockholm and public race data. “Elite” is the level of the best Pro athletes. “Average” is the median Open athlete of the same sex, for Pro divisions too.</p>
+<p>The sled push is heavier in Pro, so Open athletes are compared only with the Open average, and Pro athletes only with elite. </p>
+<p>“Train first” is where you lose the most time compared with the average athlete. For running, that is the difference per km multiplied by 8.</p>
+<p>These are estimates from race results, not a test. If you leave the finish time empty, it is estimated from your running pace, all 8 stations and the Roxzone.</p>
+<p>Your times stay on your device. Nothing is sent or saved.</p></details>
+<p class="n" style="margin-top:28px">Made by João Golino. NMW is independent and not affiliated with HYROX.</p>
+</main><script>
+(()=>{const S=[["ski","SkiErg","1,000 m"],["push","Sled push","50 m"],["pull","Sled pull","50 m"],["bur","Burpee broad jumps","80 m"],["row","Row","1,000 m"],["far","Farmers carry","200 m"],["lun","Sandbag lunges","100 m"],["wal","Wall balls","All reps"],["run","Running pace","Average per km"],["rox","Roxzone","Total time"],["fin","Finish time","Optional"]];
+const A={m:{ski:[225,266],push:[144,160],pull:[200,279],bur:[156,334],row:[232,283],far:[79,115],lun:[175,312],wal:[235,434],run:[198,295]},w:{ski:[256,306],push:[158,147],pull:[230,314],bur:[222,392],row:[262,316],far:[102,123],lun:[194,299],wal:[224,398],run:[218,330]}};
+const F={mo:[3690,3975,4150,4550,5085],wo:[4120,4410,4595,4885,5470],mp:[3480,3900,4320,4800,5400],wp:[3900,4320,4800,5280,6000]},L=["Elite","Competitive","Strong","Above average","Average","Below average"];
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0");
+const P=s=>{if(!s)return null;const p=s.split(":").map(Number);return p.some(isNaN)?null:p.reduce((a,b)=>a*60+b,0)||null};
+const T=s=>{s=Math.round(s);const h=s/3600|0,m=(s%3600)/60|0;return(h?h+":"+pad(m):m)+":"+pad(s%60)};
+$("f").innerHTML=S.map(([k,n,d])=>`<div class="r"><label for="${k}">${n}<small>${d}</small></label><input id="${k}" inputmode="numeric" autocomplete="off" placeholder="${k=="fin"?"0:00:00":"0:00"}"></div>`).join("");
+S.forEach(([k])=>$(k).addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,k=="fin"?5:4);e.target.value=d.length>4?d.slice(0,-4)+":"+d.slice(-4,-2)+":"+d.slice(-2):d.length>2?d.slice(0,-2)+":"+d.slice(-2):d;draw()}));
+$("div").addEventListener("change",draw);
+function draw(){const dv=$("div").value,a=A[dv[0]],pro=dv[1]=="p",v={};S.forEach(([k])=>{const x=$(k).value;v[k]=x.includes(":")?P(x):null});
+const st=S.slice(0,8).map(x=>x[0]);let fin=v.fin,est=false;if(!fin&&v.run&&v.rox&&st.every(k=>v[k])){fin=st.reduce((s,k)=>s+v[k],0)+8*v.run+v.rox;est=true}
+const R=S.slice(0,9).filter(x=>x[0]!="push"&&v[x[0]]).map(([k,n])=>{const[e,m]=a[k],t=v[k];return{k,n,t,e,m,q:(m-t)/(m-e)}});
+if(!R.length&&!fin&&!v.push){$("out").innerHTML='<p class="s">Your result appears here.</p>';return}
+let h="";if(fin){let i=F[dv].findIndex(x=>fin<=x);if(i<0)i=5;h+=`<p class="n">${est?"Estimated finish time":"Finish time"}</p><div class="big">${T(fin)}</div><p class="s">${L[i]} in your division</p>`}
+if(R.length>2){const C=R.map(x=>({...x,d:(x.t-x.m)*(x.k=="run"?8:1)}));if(v.push&&!pro)C.push({k:"push",n:"Sled push",t:v.push,e:0,m:a.push[1],q:9,d:v.push-a.push[1]});
+const b=[...C].sort((x,y)=>y.d-x.d)[0],w=b.d>0?b:[...R].sort((x,y)=>x.q-y.q)[0],d=w.d||0;h+=`<div id="first"><p class="n">Train first</p><b>${w.k=="run"?"Running":w.n}</b><p class="s">${b.d>0?T(d)+" slower than the average athlete"+(w.k=="run"?", over the 8 km.":"."):w.t>w.e?"Better than average, but it is your lowest level compared with elite.":"You are at elite level in every time you entered."}</p></div>`;R.forEach(x=>x.w=x.k==w.k)}
+else if(R.length)h+=`<p class="n" style="margin-top:14px">Add at least 3 times, not counting the sled push, to see what to train first.</p>`;
+if(R.length){h+='<div class="sc"><span>Slower</span><span>Average</span><span>Elite</span></div>'+R.map(r=>`<div class="k ${r.w?"w":""}"><div>${r.n}<span>${T(r.t)}${r.k=="run"?" /km":""}</span></div><p class="n">Average ${T(r.m)} · Elite ${T(r.e)}</p><div class="bar"><i style="width:${Math.max(4,Math.min(100,50+50*r.q))}%"></i><u></u></div></div>`).join("")}
+if(v.push){const c=pro?a.push[0]:a.push[1],d=v.push-c,n=pro?"elite":"the Open average";h+=`<div class="k"><div>Sled push<span>${T(v.push)}</span></div><p class="n">${d==0?"Same as "+n:T(Math.abs(d))+(d>0?" slower":" faster")+" than "+n}.</p></div>`}
+h+='<a class="cta" href="https://ig.me/m/nmwtraining">Ask me about your result</a>';$("out").innerHTML=h}draw()})();
+</script></body></html>
