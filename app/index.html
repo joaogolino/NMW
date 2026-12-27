@@ -13,9 +13,10 @@ const E={email:'Check the email address.',many:'Too many codes. Wait one hour an
 async function api(q){try{const r=await fetch(URL_,{method:'POST',body:JSON.stringify(q)});return await r.json()}catch(e){return{error:'net'}}}
 function show(id,m){for(const x of['wait','f1','f2'])$(x).hidden=x!==id;const e=$(id).querySelector('.msg');if(e)e.textContent=m||'';const i=$(id).querySelector('input');if(i)i.focus({preventScroll:true})}
 function wipe(){put(KT,null);put(KP,null);put(KC,null);mem=null}
-function render(h){document.open();document.write(h);document.close()}
+// espera a página terminar de carregar: antes disso, document.open() é ignorado e o plano sai embaixo desta tela
+async function render(h){if(document.readyState=='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));document.open();document.write(h);document.close()}
 async function open_(){const c=get(KP),at=+get(KC);
- if(c&&Date.now()-at<WEEK){render(c);const r=await api({a:'open',t:mem});if(r.html){put(KP,r.html);put(KC,Date.now())}else if(['signin','blocked','ended'].includes(r.error)){wipe();if(r.error!='signin')try{sessionStorage.nmw12m=r.error}catch(e){}location.replace(location.pathname)}return}
+ if(c&&Date.now()-at<WEEK){await render(c);const r=await api({a:'open',t:mem});if(r.html){put(KP,r.html);put(KC,Date.now())}else if(['signin','blocked','ended'].includes(r.error)){wipe();if(r.error!='signin')try{sessionStorage.nmw12m=r.error}catch(e){}location.replace(location.pathname)}return}
  show('wait');const r=await api({a:'open',t:mem});
  if(r.html){put(KP,r.html);put(KC,Date.now());render(r.html);return}
  if(['signin','blocked','ended'].includes(r.error)){wipe();show('f1',r.error=='signin'?'':E[r.error])}else{$('wt').textContent='The plan didn’t open';$('wp').textContent=E[r.error]||E.server}}
