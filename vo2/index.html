@@ -13,7 +13,7 @@
 <script>{const $=i=>document.getElementById(i),T='Do the test warm-up first. Run as far as you can in 12:00. Use a track, a flat road or a treadmill at 1% incline. Write down the distance.';
 const W=[[['Test',T,'15:00 easy to finish'],['5 × 2:00','v93-96','2:00 easy between them. Finish with 12:00 easy']],[['6 × 2:00','v93-96','2:00 easy between them. Finish with 8:00 easy'],['10 × 1:00','v95-99','1:30 easy between them. Finish with 8:00 easy']],[['5 × 2:30','v92-95','2:30 easy between them. Finish with 8:00 easy'],['12 × 1:00','v95-99','1:30 easy between them. Finish with 5:00 easy']],[['5 × 3:00','v92-95','3:00 easy between them. Finish with 5:00 easy'],['12 × 1:00','v96-100','1:30 easy between them. Finish with 5:00 easy']],[['4 × 2:00','v94-97','2:00 easy between them. Finish with 8:00 easy'],['Test again',T+' Compare it with week 1.','8:00 easy to finish']]];
 const p=k=>{const s=Math.round(3600/k);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function draw(){const d=parseFloat($('d').value.replace(',','.')),ok=d>=1200&&d<=4800,v=ok?(d-504.9)/44.73/3.5:0;
+function draw(){const d=parseFloat($('d').value.replace(',','.')),ok=d>=1200&&d<=4800,v=ok?d/200/.95:0;
 $('o').innerHTML=ok?`Your VO2 speed<br><b>${p(v)}/km</b>`:'<span class="m">Type your distance and the plan shows your paces.</span>';
 $('w').innerHTML=W.map((x,i)=>`<h2>Week ${i+1}</h2>`+x.map(([n,t,r],j)=>{const m=t.match(/^v(\d+)-(\d+)$/);return`<div class="r"><b>Run ${j+1}: ${n}</b><span>${m?`<i>${ok?p(v*m[2]/100)+'–'+p(v*m[1]/100)+'/km':m[1]+'–'+m[2]+'% of your VO2 speed'}</i>`:t}</span><span class="m">${r}</span></div>`}).join('')).join('')}
 try{$('d').value=localStorage.getItem('nmwvo2')||''}catch(e){}
